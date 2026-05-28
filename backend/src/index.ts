@@ -8,6 +8,8 @@ import rateLimit from 'express-rate-limit';
 import { config, isProd } from './config';
 import { errorHandler, notFound } from './middleware/error';
 import authRouter from './routes/auth';
+import projectsRouter from './routes/projects';
+import adminRouter from './routes/admin';
 
 const app = express();
 
@@ -40,6 +42,8 @@ app.get('/health', (_req, res) => {
 });
 
 app.use('/api/auth', authLimiter, authRouter);
+app.use('/api/projects', projectsRouter);
+app.use('/api/admin', adminRouter);
 
 app.use(notFound);
 app.use(errorHandler);

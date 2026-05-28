@@ -1,4 +1,4 @@
-import jwt, { JwtPayload } from 'jsonwebtoken';
+import jwt, { JwtPayload, SignOptions } from 'jsonwebtoken';
 import { Role } from '@prisma/client';
 import { config } from '../config';
 
@@ -13,15 +13,13 @@ export interface RefreshPayload extends JwtPayload {
 }
 
 export function signAccess(userId: string, role: Role) {
-  return jwt.sign({ sub: userId, role }, config.jwt.accessSecret, {
-    expiresIn: config.jwt.accessTtl,
-  });
+  const opts: SignOptions = { expiresIn: config.jwt.accessTtl as SignOptions['expiresIn'] };
+  return jwt.sign({ sub: userId, role }, config.jwt.accessSecret, opts);
 }
 
 export function signRefresh(userId: string, tv = 0) {
-  return jwt.sign({ sub: userId, tv }, config.jwt.refreshSecret, {
-    expiresIn: config.jwt.refreshTtl,
-  });
+  const opts: SignOptions = { expiresIn: config.jwt.refreshTtl as SignOptions['expiresIn'] };
+  return jwt.sign({ sub: userId, tv }, config.jwt.refreshSecret, opts);
 }
 
 export function verifyAccess(token: string): AccessPayload {

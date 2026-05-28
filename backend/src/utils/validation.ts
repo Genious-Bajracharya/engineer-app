@@ -21,3 +21,17 @@ export const projectCreateSchema = z.object({
 });
 
 export const projectUpdateSchema = projectCreateSchema.partial();
+
+export const updateRoleSchema = z.object({
+  role: z.enum(['ADMIN', 'ENGINEER', 'VIEWER']),
+});
+
+export const updateUserActiveSchema = z.object({
+  isActive: z.boolean(),
+});
+
+export const updateSubscriptionSchema = z.object({
+  plan: z.enum(['FREE_TRIAL', 'PROFESSIONAL', 'ENTERPRISE']).optional(),
+  expiresAt: z.string().datetime().optional(),
+  active: z.boolean().optional(),
+});
