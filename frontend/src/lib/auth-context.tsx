@@ -8,7 +8,7 @@ import {
   useMemo,
   useState,
 } from 'react';
-import { api, setToken, getToken } from './api';
+import { api, setToken, getToken, initStorage } from './api';
 import type { Subscription, User } from './types';
 
 interface AuthState {
@@ -37,6 +37,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   // hydrate from existing token (if any) — happens on app load
   useEffect(() => {
     (async () => {
+      // Restore persisted token (sessionStorage in browser, safeStorage in Electron)
+      await initStorage();
       const token = getToken();
       if (!token) {
         // attempt silent refresh in case we have a cookie but no access token yet

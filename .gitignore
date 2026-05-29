@@ -3,6 +3,8 @@ dist/
 build/
 .next/
 out/
+release/
+frontend/out/
 
 .env
 .env.local
