@@ -79,7 +79,6 @@ export default function ProjectsPage() {
       await load();
     } catch (err) {
       toast.error(apiError(err));
-      throw err;
     }
   };
 

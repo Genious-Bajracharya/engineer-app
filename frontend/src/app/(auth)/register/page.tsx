@@ -7,7 +7,7 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { toast } from 'sonner';
-import { HardHat, Eye, EyeOff } from 'lucide-react';
+import { HardHat, Eye, EyeOff, ArrowLeft } from 'lucide-react';
 
 import { useAuth } from '@/lib/auth-context';
 import { apiError } from '@/lib/api';
@@ -57,7 +57,12 @@ export default function RegisterPage() {
   }
 
   return (
-    <Card>
+    <div className="space-y-4">
+      <Link href="/login" className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground">
+        <ArrowLeft className="h-4 w-4" />
+        Back to login
+      </Link>
+      <Card>
       <CardHeader className="space-y-2">
         <div className="flex items-center gap-2">
           <div className="rounded-md bg-primary p-1.5 text-primary-foreground">
@@ -125,5 +130,6 @@ export default function RegisterPage() {
         </CardFooter>
       </form>
     </Card>
+    </div>
   );
 }
